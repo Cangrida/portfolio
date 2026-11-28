@@ -117,6 +117,8 @@ button.door{cursor:zoom-in}
 a.door{text-decoration:none;cursor:pointer}
 a.door:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 .pic img{object-position:top}
+.door.wide .pic{aspect-ratio:auto}
+.door.wide .pic img{object-position:center 25%}
 .wip{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;font-size:10.5px;color:var(--void);background:var(--acc);text-align:center;z-index:2}
 button.door:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 
@@ -171,7 +173,7 @@ const REALMS=[
 ];
 const TASKS={
  1:{title:"Герой",sub:"Как ты выглядишь?",img:"images/01-final.jpg",desc:"",page:"task-01.html"},
- 2:{title:"Дар богов",sub:"Спутник, артефакт или оружие",img:null,desc:"",page:"task-02.html",cover:"images/02-cvet.jpg",wip:"в работе · 4 из 5"},
+ 2:{title:"Дар богов",sub:"Спутник, артефакт или оружие",img:"images/02-final.jpg",desc:"",page:"task-02.html",wide:true},
  3:{title:"Последняя гавань",sub:"Стартовая локация",img:null,desc:""},
  4:{title:"Талассар",sub:"Поглощённое царство",img:null,desc:""},
  5:{title:"Панцирный собиратель",sub:"Порождение глубин",img:null,desc:""},
@@ -205,7 +207,7 @@ for(const r of REALMS){
   const grid=sec.querySelector(".grid");
   for(const n of r.items){
     const t=TASKS[n];const open=!!t.img;if(open)opened++;const page=!!t.page;
-    const el=document.createElement(page?"a":open?"button":"div");el.className="door";
+    const el=document.createElement(page?"a":open?"button":"div");el.className="door"+(t.wide?" wide":"");
     if(page){el.href=t.page;el.setAttribute("aria-label",`Открыть страницу: ${n}. ${t.title}`);}
     else if(open){el.type="button";el.setAttribute("aria-label",`Открыть: ${n}. ${t.title}`);el.addEventListener("click",()=>show(n));}
     const cover=t.img||t.cover;
@@ -217,6 +219,10 @@ for(const r of REALMS){
   }
   main.appendChild(sec);
 }
+/* широкие карточки: высота как у обычной, ширина на две колонки */
+function sizeWide(){document.querySelectorAll(".grid").forEach(g=>{const cols=getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean);const w=parseFloat(cols[0]);
+  g.querySelectorAll(".door.wide").forEach(d=>{d.style.gridColumn=cols.length>=2?"span 2":"1/-1";d.querySelector(".pic").style.height=(w*4/3)+"px";});});}
+sizeWide();addEventListener("resize",sizeWide);
 /* круговая шкала из 16 сегментов */
 (function(){const svg=document.getElementById("ring");let h="";const R=58,gap=3.2;
   for(let i=0;i<16;i++){const a0=(i*22.5+gap/2-90)*Math.PI/180,a1=((i+1)*22.5-gap/2-90)*Math.PI/180;
