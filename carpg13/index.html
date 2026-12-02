@@ -56,7 +56,7 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(32px,6.6vw,72px);l
 .gauge svg{width:100%;height:auto;display:block;overflow:visible}
 .gauge .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .gauge .c strong{display:block;font-family:var(--hud);font-size:40px;line-height:1;color:var(--bone)}
-.gauge .c span{display:block;font-size:10.5px;color:var(--glow);margin-top:6px}
+.gauge .c span{display:block;font-size:10.5px;line-height:1.5;color:var(--glow);margin-top:6px}
 
 /* ===== путь героя ===== */
 main{position:relative}
@@ -161,7 +161,7 @@ footer .in{padding-block:16px;display:flex;flex-wrap:wrap;justify-content:space-
       <div class="byline hud"><span>Автор <b>Cangrida</b></span><span>Старт <b>19.11.2026</b></span><span>Сдача <b>21.12 · 23:59 МСК</b></span></div>
     </div>
     <div class="gauge" aria-label="Открыто досье"><svg id="ring" viewBox="-70 -70 140 140"></svg>
-      <div class="c"><div><strong id="opened">0</strong><span class="hud">из 16 · досье открыто</span></div></div></div>
+      <div class="c"><div><strong id="opened">0</strong><span class="hud">из 16<br>досье открыто</span></div></div></div>
   </div>
   <div class="in intro">
     <p class="big">Боги жили в башнях и отвечали людям через терминалы. Их дары - машины, похожие на чудеса.</p>
