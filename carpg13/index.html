@@ -48,6 +48,10 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(32px,6.6vw,72px);l
 .theme{font-family:var(--display);font-size:clamp(16px,2.4vw,22px);color:var(--bone-dim);letter-spacing:.06em}
 .byline{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12px;color:var(--bone-dim)}
 .byline b{color:var(--gold);font-weight:600}
+.intro{position:relative;z-index:1;padding-block:0 38px}
+.intro p{max-width:64ch;margin:0 0 10px 26px;color:var(--bone-dim);font-size:15.5px;line-height:1.6}
+.intro .big{font-family:var(--display);font-size:clamp(18px,2.4vw,22px);line-height:1.45;color:#f4ecdc}
+.intro .err{color:var(--alert);font-size:.85em;letter-spacing:.08em}
 .gauge{width:220px;max-width:100%;justify-self:center;position:relative}
 .gauge svg{width:100%;height:auto;display:block;overflow:visible}
 .gauge .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
@@ -148,7 +152,7 @@ footer .in{padding-block:16px;display:flex;flex-wrap:wrap;justify-content:space-
 <body>
 
 <header>
-  <div class="ticker hud" aria-hidden="true"><span>Olympus Systems :: узел Сериф :: <b>ping olympus - нет ответа</b> :: Pelagic Industries - протоколы работают без оператора :: Midas Holdings - рост золота не остановлен :: Moirai System - нити судьбы рвутся :: дары активны · хозяева не отвечают :: <b>запрос доступа - отказано</b> ::</span></div>
+  <div class="ticker hud" aria-hidden="true"><span>OLYMPUS SYSTEMS // EVENT LOG :: [001] OLYMPUS. Запрос отправлен. <b>Нет ответа.</b> :: [002] PELAGIC. Протоколы выполняются без оператора. :: [003] MIDAS. Рост золота продолжается. :: [004] MOIRAI. Зафиксированы обрывы нитей судьбы. :: [005] SYSTEM. <b>Запрос доступа отклонён.</b> :: ДАРЫ АКТИВНЫ. ОТВЕТ НЕ ПОЛУЧЕН. ::</span></div>
   <div class="in top">
     <div class="brk">
       <div class="sys hud">Smirnov School · номинация 2D Hard</div>
@@ -156,13 +160,18 @@ footer .in{padding-block:16px;display:flex;flex-wrap:wrap;justify-content:space-
       <div class="theme">Царства, которых нет · Олимпийский кодекс</div>
       <div class="byline hud"><span>Автор <b>Cangrida</b></span><span>Старт <b>19.11.2026</b></span><span>Сдача <b>21.12 · 23:59 МСК</b></span></div>
     </div>
-    <div class="gauge" aria-label="Открыто окошек"><svg id="ring" viewBox="-70 -70 140 140"></svg>
-      <div class="c"><div><strong id="opened">0</strong><span class="hud">из 16 · доступ</span></div></div></div>
+    <div class="gauge" aria-label="Открыто досье"><svg id="ring" viewBox="-70 -70 140 140"></svg>
+      <div class="c"><div><strong id="opened">0</strong><span class="hud">из 16 · досье открыто</span></div></div></div>
+  </div>
+  <div class="in intro">
+    <p class="big">Боги жили в башнях и отвечали людям через терминалы. Их дары - машины, похожие на чудеса.</p>
+    <p>Потом Olympus замолчал. Серверы гудят, огни на холме горят, но на любой запрос приходит одно: <span class="err hud">«нет ответа»</span>.</p>
+    <p>Дары продолжают работать. Без хозяев.</p>
   </div>
 </header>
 
 <main id="realms"><div class="trace" aria-hidden="true"></div></main>
-<footer class="hud"><div class="in"><span>Дары работают без хозяев</span><span>Окошко открывается, когда начата работа</span></div></footer>
+<footer class="hud"><div class="in"><span>Дары действуют. Боги не отвечают.</span><span>Досье откроется, когда начнётся работа над заданием.</span></div></footer>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
   <div class="lb-top"><h3 id="lb-title"></h3><button type="button" id="lb-close">Закрыть</button></div>
@@ -173,7 +182,7 @@ footer .in{padding-block:16px;display:flex;flex-wrap:wrap;justify-content:space-
 <script>
 /* Открыть окошко: положить картинку рядом (images/NN.jpg) и вписать img и desc. */
 const REALMS=[
- {name:"Последняя гавань",about:"Последний порт перед открытым океаном. Над ним холм Olympus: огни горят, но на любой запрос приходит «нет ответа». В гавани пропадают корабли, а сети тянут из чёрной воды дары, у которых больше нет хозяев.",pal:[["ночь","#1D2531",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΣΕΡΙΦΟΣ",sector:"сектор 01",corp:"задания 1–3",cls:"r-harbor",items:[1,2,3],summary:{title:"Итог",sub:"Последняя гавань · задания 1–3",img:"images/s01-itog.jpg"}},
+ {name:"Последняя гавань",about:"Последний порт перед открытым океаном, под молчащим холмом Olympus. Здесь пропадают корабли, а сети тянут из чёрной воды дары, у которых больше нет хозяев.",pal:[["ночь","#1D2531",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΣΕΡΙΦΟΣ",sector:"сектор 01",corp:"задания 1–3",cls:"r-harbor",items:[1,2,3],summary:{title:"Итог",sub:"Последняя гавань · задания 1–3",img:"images/s01-itog.jpg"}},
  {name:"Талассар",about:"Город, который молил о спасении, и ему ответили из глубины. Огромное существо утянуло его под воду и веками носит на спине. Кварталы обросли кораллами, люди изменились, и никто уже не скажет, было это спасением или проклятием.",pal:[["тёмная бирюза","#1E6A6A",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΘΑΛΑΣΣΑ",sector:"сектор 02",corp:"Pelagic Industries · задания 4–8",cls:"r-thal",items:[4,5,6,7,8]},
  {name:"Аурелис",about:"Царство, где желание Мидаса сбылось. Золото проросло в камень, дерево и живую плоть и превратило всё в ослепительные руины. Оно всё ещё растёт.",pal:[["бронза / охра","#6E5438",52,"60"],["золото в бликах","#E8B830",8,""],["ночь","#1D2531",30,"30"],["кость","#E6DCC8",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΑΥΡΕΛΙΣ",sector:"сектор 03",corp:"Midas Holdings · задания 9–13",cls:"r-aur",items:[9,10,11,12,13]},
  {name:"Излом",about:"Место вне пространства и времени. Обломки храмов висят в пустоте, эпохи наложились друг на друга, и только нити судеб держат мир от распада. Здесь решится, можно ли исправить ошибки богов.",pal:[["ночь","#1D2531",60,"60"],["тёмная бирюза","#1E6A6A",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΡΗΓΜΑ",sector:"сектор 04",corp:"Moirai System · задания 14–16",cls:"r-rift",items:[14,15,16]}
@@ -185,7 +194,7 @@ const TASKS={
  4:{title:"Талассар",about:"Город на спине чудовища. Улицы стали подводными лабиринтами.",sub:"Поглощённое царство",img:null,desc:""},
  5:{title:"Панцирный собиратель",about:"Строит себе панцирь из всего, что найдёт на дне. Путешественники тоже годятся.",sub:"Порождение глубин",img:null,desc:""},
  6:{title:"Морской народ",about:"Потомки тех, кто молился. Океан для них дом, солнце они почти не помнят.",sub:"Жители Талассара",img:null,desc:""},
- 7:{title:"Морская ведьма",about:"Та, что когда-то услышала зов из глубины. Золото ей не нужно.",sub:"Верховная жрица",img:null,desc:""},
+ 7:{title:"Морская ведьма",about:"Посредница между людьми и глубиной. Платы золотом не берёт: у каждого просителя найдётся что-то поинтереснее.",sub:"Верховная жрица",img:null,desc:""},
  8:{title:"Хранитель Талассара",about:"Существо, на котором стоит целое царство. Оно просыпается.",sub:"Первый босс",img:null,desc:""},
  9:{title:"Аурелис",about:"Ослепительные руины, где золото продолжает расти.",sub:"Золотое царство",img:null,desc:""},
  10:{title:"Позолоченные",about:"Солдаты без лиц и имён. Приказ об обороне никто не отменял.",sub:"Золотая армия",img:null,desc:""},
