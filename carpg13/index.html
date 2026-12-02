@@ -71,7 +71,6 @@ main{position:relative}
 .head h2{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.6vw,36px);letter-spacing:.05em;margin:0}
 .head .corp{font-size:11px;opacity:.7}
 .palw{display:flex;align-items:center;gap:8px;flex:none;max-width:100%}
-.neon{width:24px;height:24px;flex:none;background:#FF2BD6;outline:1px solid rgba(230,220,200,.45);outline-offset:1px;box-shadow:0 0 10px rgba(255,43,214,.7)}
 .pal{display:flex;width:min(300px,calc(100vw - 80px));height:24px;outline:1px solid rgba(230,220,200,.45);outline-offset:1px;flex:none}
 .pal i{display:flex;align-items:center;padding-left:5px;text-shadow:0 0 3px rgba(29,37,49,.9);font:600 11px var(--hud);font-style:normal;letter-spacing:.02em;white-space:nowrap}
 .pal b{position:relative;z-index:2;font-weight:600}
@@ -172,10 +171,10 @@ footer .in{padding-block:16px;display:flex;flex-wrap:wrap;justify-content:space-
 <script>
 /* Открыть окошко: положить картинку рядом (images/NN.jpg) и вписать img и desc. */
 const REALMS=[
- {name:"Последняя гавань",pal:[["ночь","#1D2531",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"10"],["золото","#E8B830",3,""]],ghost:"ΣΕΡΙΦΟΣ",sector:"сектор 01",corp:"задания 1–3",cls:"r-harbor",items:[1,2,3],summary:{title:"Итог",sub:"Последняя гавань · задания 1–3",img:"images/s01-itog.jpg"}},
- {name:"Талассар",pal:[["тёмная бирюза","#1E6A6A",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"10"],["золото","#E8B830",3,""]],ghost:"ΘΑΛΑΣΣΑ",sector:"сектор 02",corp:"Pelagic Industries · задания 4–8",cls:"r-thal",items:[4,5,6,7,8]},
- {name:"Аурелис",pal:[["бронза / охра","#6E5438",52,"60"],["золото в бликах","#E8B830",8,""],["ночь","#1D2531",30,"30"],["кость","#E6DCC8",10,"10"]],ghost:"ΑΥΡΕΛΙΣ",sector:"сектор 03",corp:"Midas Holdings · задания 9–13",cls:"r-aur",items:[9,10,11,12,13]},
- {name:"Излом",pal:[["ночь","#1D2531",60,"60"],["бирюза","#2A8080",30,"30"],["бронза","#6E5438",7,"10"],["золото","#E8B830",3,""]],ghost:"ΡΗΓΜΑ",sector:"сектор 04",corp:"Moirai System · задания 14–16",cls:"r-rift",items:[14,15,16]}
+ {name:"Последняя гавань",pal:[["ночь","#1D2531",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΣΕΡΙΦΟΣ",sector:"сектор 01",corp:"задания 1–3",cls:"r-harbor",items:[1,2,3],summary:{title:"Итог",sub:"Последняя гавань · задания 1–3",img:"images/s01-itog.jpg"}},
+ {name:"Талассар",pal:[["тёмная бирюза","#1E6A6A",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΘΑΛΑΣΣΑ",sector:"сектор 02",corp:"Pelagic Industries · задания 4–8",cls:"r-thal",items:[4,5,6,7,8]},
+ {name:"Аурелис",pal:[["бронза / охра","#6E5438",52,"60"],["золото в бликах","#E8B830",8,""],["ночь","#1D2531",30,"30"],["кость","#E6DCC8",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΑΥΡΕΛΙΣ",sector:"сектор 03",corp:"Midas Holdings · задания 9–13",cls:"r-aur",items:[9,10,11,12,13]},
+ {name:"Излом",pal:[["ночь","#1D2531",60,"60"],["тёмная бирюза","#1E6A6A",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΡΗΓΜΑ",sector:"сектор 04",corp:"Moirai System · задания 14–16",cls:"r-rift",items:[14,15,16]}
 ];
 const TASKS={
  1:{title:"Герой",sub:"Как ты выглядишь?",img:"images/01-final.jpg",desc:"",page:"task-01.html"},
@@ -206,7 +205,7 @@ const FRAME=`<svg class="frame" viewBox="0 0 100 100" preserveAspectRatio="none"
 </svg>`;
 function pixels(seed){let s=seed*7919;const r=()=>(s=(s*9301+49297)%233280)/233280;let h="";
   for(let k=0;k<12;k++){const sz=3+Math.floor(r()*7);h+=`<i style="left:${55+r()*32}%;top:${26+r()*38}%;width:${sz}px;height:${sz}px;animation-delay:${(r()*2).toFixed(2)}s"></i>`;}return h;}
-function palHtml(p){if(!p)return"";const light=c=>["#E6DCC8","#E8B830"].includes(c);const t=p.map(x=>`${x[0]} ${x[3]||""}`.trim()).join(", ");return `<span class="palw" role="img" aria-label="Палитра: ${t}, неоновый акцент розовый" title="${p.map(x=>x[0]+" "+x[1]).join(" · ")} · неон #FF2BD6"><span class="pal">${p.map(x=>`<i style="flex:${x[2]};background:${x[1]};color:${light(x[1])?"#1D2531;text-shadow:none":"#E6DCC8"}">${x[3]?`<b>${x[3]}%</b>`:""}</i>`).join("")}</span><span class="neon"></span></span>`;}
+function palHtml(p){if(!p)return"";const light=c=>["#E6DCC8","#E8B830","#FF2BD6"].includes(c);const t=p.map(x=>`${x[0]} ${x[3]||""}`.trim()).join(", ");return `<span class="palw" role="img" aria-label="Палитра: ${t}" title="${p.map(x=>x[0]+" "+x[1]).join(" · ")}"><span class="pal">${p.map(x=>`<i style="flex:${x[2]};background:${x[1]};color:${light(x[1])?"#1D2531;text-shadow:none":"#E6DCC8"}">${x[3]?`<b>${x[3]}%</b>`:""}</i>`).join("")}</span></span>`;}
 const main=document.getElementById("realms");let opened=0;
 for(const r of REALMS){
   const sec=document.createElement("section");sec.className="realm "+r.cls;
