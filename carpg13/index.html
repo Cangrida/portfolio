@@ -117,6 +117,8 @@ main{position:relative}
 .cap{padding:11px 16px 16px;border-top:1px dashed color-mix(in srgb,var(--acc) 40%,transparent);display:grid;gap:3px}
 .cap strong{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.03em;text-wrap:balance}
 .cap span{font-size:12.5px;color:var(--dim)}
+.cap p{margin:4px 0 0;font-size:13px;line-height:1.45;opacity:.9}
+.about{max-width:68ch;margin:-6px 0 24px;font-size:15px;line-height:1.6;color:var(--dim)}
 button.door{cursor:zoom-in}
 a.door{text-decoration:none;cursor:pointer}
 a.door:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
@@ -171,28 +173,28 @@ footer .in{padding-block:16px;display:flex;flex-wrap:wrap;justify-content:space-
 <script>
 /* Открыть окошко: положить картинку рядом (images/NN.jpg) и вписать img и desc. */
 const REALMS=[
- {name:"Последняя гавань",pal:[["ночь","#1D2531",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΣΕΡΙΦΟΣ",sector:"сектор 01",corp:"задания 1–3",cls:"r-harbor",items:[1,2,3],summary:{title:"Итог",sub:"Последняя гавань · задания 1–3",img:"images/s01-itog.jpg"}},
- {name:"Талассар",pal:[["тёмная бирюза","#1E6A6A",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΘΑΛΑΣΣΑ",sector:"сектор 02",corp:"Pelagic Industries · задания 4–8",cls:"r-thal",items:[4,5,6,7,8]},
- {name:"Аурелис",pal:[["бронза / охра","#6E5438",52,"60"],["золото в бликах","#E8B830",8,""],["ночь","#1D2531",30,"30"],["кость","#E6DCC8",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΑΥΡΕΛΙΣ",sector:"сектор 03",corp:"Midas Holdings · задания 9–13",cls:"r-aur",items:[9,10,11,12,13]},
- {name:"Излом",pal:[["ночь","#1D2531",60,"60"],["тёмная бирюза","#1E6A6A",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΡΗΓΜΑ",sector:"сектор 04",corp:"Moirai System · задания 14–16",cls:"r-rift",items:[14,15,16]}
+ {name:"Последняя гавань",about:"Последний порт перед открытым океаном. Над ним холм Olympus: огни горят, но на любой запрос приходит «нет ответа». В гавани пропадают корабли, а сети тянут из чёрной воды дары, у которых больше нет хозяев.",pal:[["ночь","#1D2531",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΣΕΡΙΦΟΣ",sector:"сектор 01",corp:"задания 1–3",cls:"r-harbor",items:[1,2,3],summary:{title:"Итог",sub:"Последняя гавань · задания 1–3",img:"images/s01-itog.jpg"}},
+ {name:"Талассар",about:"Город, который молил о спасении, и ему ответили из глубины. Огромное существо утянуло его под воду и веками носит на спине. Кварталы обросли кораллами, люди изменились, и никто уже не скажет, было это спасением или проклятием.",pal:[["тёмная бирюза","#1E6A6A",60,"60"],["кость","#E6DCC8",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΘΑΛΑΣΣΑ",sector:"сектор 02",corp:"Pelagic Industries · задания 4–8",cls:"r-thal",items:[4,5,6,7,8]},
+ {name:"Аурелис",about:"Царство, где желание Мидаса сбылось. Золото проросло в камень, дерево и живую плоть и превратило всё в ослепительные руины. Оно всё ещё растёт.",pal:[["бронза / охра","#6E5438",52,"60"],["золото в бликах","#E8B830",8,""],["ночь","#1D2531",30,"30"],["кость","#E6DCC8",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΑΥΡΕΛΙΣ",sector:"сектор 03",corp:"Midas Holdings · задания 9–13",cls:"r-aur",items:[9,10,11,12,13]},
+ {name:"Излом",about:"Место вне пространства и времени. Обломки храмов висят в пустоте, эпохи наложились друг на друга, и только нити судеб держат мир от распада. Здесь решится, можно ли исправить ошибки богов.",pal:[["ночь","#1D2531",60,"60"],["тёмная бирюза","#1E6A6A",30,"30"],["бронза","#6E5438",7,"7"],["свет богов","#FF2BD6",3,""]],ghost:"ΡΗΓΜΑ",sector:"сектор 04",corp:"Moirai System · задания 14–16",cls:"r-rift",items:[14,15,16]}
 ];
 const TASKS={
- 1:{title:"Герой",sub:"Как ты выглядишь?",img:"images/01-final.jpg",desc:"",page:"task-01.html"},
- 2:{title:"Дар богов",sub:"Спутник, артефакт или оружие",img:"images/02-final.jpg",desc:"",page:"task-02.html",wide:true},
- 3:{title:"Последняя гавань",sub:"Стартовая локация",img:"images/03-final.jpg",desc:"",page:"task-03.html",wide:true},
- 4:{title:"Талассар",sub:"Поглощённое царство",img:null,desc:""},
- 5:{title:"Панцирный собиратель",sub:"Порождение глубин",img:null,desc:""},
- 6:{title:"Морской народ",sub:"Жители Талассара",img:null,desc:""},
- 7:{title:"Морская ведьма",sub:"Верховная жрица",img:null,desc:""},
- 8:{title:"Хранитель Талассара",sub:"Первый босс",img:null,desc:""},
- 9:{title:"Аурелис",sub:"Золотое царство",img:null,desc:""},
- 10:{title:"Позолоченные",sub:"Золотая армия",img:null,desc:""},
- 11:{title:"Генерал",sub:"Последний чемпион Мидаса",img:null,desc:""},
- 12:{title:"Голем",sub:"Последняя воля павшего легиона",img:null,desc:""},
- 13:{title:"Мидас",sub:"Второй босс",img:null,desc:""},
- 14:{title:"Излом",sub:"Вне пространства и времени",img:null,desc:""},
- 15:{title:"Ткач судеб",sub:"Финальное испытание",img:null,desc:""},
- 16:{title:"Склейка",sub:"Летопись путешествия",img:null,desc:"",wide:true}
+ 1:{title:"Герой",about:"Рыбак с острова Сериф. Говорят, его отец - глава Olympus Systems.",sub:"Как ты выглядишь?",img:"images/01-final.jpg",desc:"",page:"task-01.html"},
+ 2:{title:"Дар богов",about:"Гарпун Харпа. Чужие дары не узнают хозяев, а этот слушается только Персея.",sub:"Спутник, артефакт или оружие",img:"images/02-final.jpg",desc:"",page:"task-02.html",wide:true},
+ 3:{title:"Последняя гавань",about:"Порт, откуда начинается путь вниз, туда, откуда приходит сбой.",sub:"Стартовая локация",img:"images/03-final.jpg",desc:"",page:"task-03.html",wide:true},
+ 4:{title:"Талассар",about:"Город на спине чудовища. Улицы стали подводными лабиринтами.",sub:"Поглощённое царство",img:null,desc:""},
+ 5:{title:"Панцирный собиратель",about:"Строит себе панцирь из всего, что найдёт на дне. Путешественники тоже годятся.",sub:"Порождение глубин",img:null,desc:""},
+ 6:{title:"Морской народ",about:"Потомки тех, кто молился. Океан для них дом, солнце они почти не помнят.",sub:"Жители Талассара",img:null,desc:""},
+ 7:{title:"Морская ведьма",about:"Та, что когда-то услышала зов из глубины. Золото ей не нужно.",sub:"Верховная жрица",img:null,desc:""},
+ 8:{title:"Хранитель Талассара",about:"Существо, на котором стоит целое царство. Оно просыпается.",sub:"Первый босс",img:null,desc:""},
+ 9:{title:"Аурелис",about:"Ослепительные руины, где золото продолжает расти.",sub:"Золотое царство",img:null,desc:""},
+ 10:{title:"Позолоченные",about:"Солдаты без лиц и имён. Приказ об обороне никто не отменял.",sub:"Золотая армия",img:null,desc:""},
+ 11:{title:"Генерал",about:"Он забыл имена и лица, но не последний приказ: к Мидасу не подходит никто.",sub:"Последний чемпион Мидаса",img:null,desc:""},
+ 12:{title:"Голем",about:"Павший легион, собранный золотом в одно тело и одну волю.",sub:"Последняя воля павшего легиона",img:null,desc:""},
+ 13:{title:"Мидас",about:"Король в сердце живой сокровищницы. Хозяин золота или его пленник.",sub:"Второй босс",img:null,desc:""},
+ 14:{title:"Излом",about:"Обломки храмов, парящие колоннады и нити судеб через всё пространство.",sub:"Вне пространства и времени",img:null,desc:""},
+ 15:{title:"Ткач судеб",about:"Тот, кто старше богов. Рвать нити или нет, решать тебе.",sub:"Финальное испытание",img:null,desc:""},
+ 16:{title:"Склейка",about:"Всё путешествие на одном листе.",sub:"Летопись путешествия",img:null,desc:"",wide:true}
 };
 const GR=["","Α′","Β′","Γ′","Δ′","Ε′","Ϛ′","Ζ′","Η′","Θ′","Ι′","ΙΑ′","ΙΒ′","ΙΓ′","ΙΔ′","ΙΕ′","ΙϚ′"];
 const FRAME=`<svg class="frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -209,7 +211,7 @@ function palHtml(p){if(!p)return"";const light=c=>["#E6DCC8","#E8B830","#FF2BD6"
 const main=document.getElementById("realms");let opened=0;
 for(const r of REALMS){
   const sec=document.createElement("section");sec.className="realm "+r.cls;
-  sec.innerHTML=`<div class="ghost" aria-hidden="true">${r.ghost}</div><div class="in"><div class="head"><span class="node" aria-hidden="true"></span><span class="sector hud">${r.sector}</span><h2>${r.name}</h2>${palHtml(r.pal)}<span class="corp hud">${r.corp}</span></div><div class="grid"></div></div>`;
+  sec.innerHTML=`<div class="ghost" aria-hidden="true">${r.ghost}</div><div class="in"><div class="head"><span class="node" aria-hidden="true"></span><span class="sector hud">${r.sector}</span><h2>${r.name}</h2>${palHtml(r.pal)}<span class="corp hud">${r.corp}</span></div>${r.about?`<p class="about">${r.about}</p>`:""}<div class="grid"></div></div>`;
   const grid=sec.querySelector(".grid");
   for(const n of r.items){
     const t=TASKS[n];const open=!!t.img;if(open)opened++;const page=!!t.page;
@@ -220,7 +222,7 @@ for(const r of REALMS){
     el.innerHTML=`<div class="body"><div class="pic">${cover?`<img src="${cover}" alt="${t.title}" loading="lazy">${t.wip&&!t.img?`<span class="wip hud">${t.wip}</span>`:""}`
       :`<span class="q" aria-hidden="true">?</span><div class="px" aria-hidden="true">${pixels(n)}</div><div class="deny hud">απαγορεύεται<small>нет доступа</small></div>`}
       <span class="gr" aria-hidden="true">${GR[n]}</span><span class="tid hud">task_${String(n).padStart(2,"0")}</span><span class="scan" aria-hidden="true"></span></div>
-      <div class="cap"><strong>${t.title}</strong><span>${t.sub}</span></div></div>${FRAME}`;
+      <div class="cap"><strong>${t.title}</strong><span>${t.sub}</span>${t.about?`<p>${t.about}</p>`:""}</div></div>${FRAME}`;
     grid.appendChild(el);
   }
   if(r.summary){const t=r.summary;const el=document.createElement("button");el.type="button";el.className="door wide sum";
