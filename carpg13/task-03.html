@@ -66,6 +66,7 @@ main{position:relative;background:linear-gradient(180deg,var(--night),#171e29);p
 .story::before{content:"";position:absolute;right:0;top:0;width:26px;height:26px;border:2px solid var(--glow);border-left:0;border-bottom:0;opacity:.7}
 .story-txt p{margin:0 0 12px}
 .story-txt p:last-child{margin-bottom:0}
+.story-txt .sign{font-size:11px;color:var(--bone-dim);margin-top:14px}
 .story-txt .big{font-family:var(--display);font-size:clamp(18px,2.4vw,22px);line-height:1.45;color:#f4ecdc}
 .err{color:var(--alert);font-size:.85em;letter-spacing:.08em}
 .steps-h{margin-bottom:22px}
@@ -97,6 +98,15 @@ footer a{color:var(--glow)}
 
 <main>
   <div class="in">
+    <section class="story" aria-labelledby="story-h">
+      <div class="sh"><span class="no hud">досье</span><h2 id="story-h">Описание</h2></div>
+      <div class="story-txt">
+        <p class="big">Я выловил его из моря.<br>Море, наверное, до сих пор думает, что он его.</p>
+        <p>Богов здесь давно никто ни о чём не спрашивает. Спрашивают воду, вернётся ли лодка. Вода тоже не отвечает.</p>
+        <p>Иди. Я оставлю фонарь на краю. Не потому, что верю. Просто так делали всегда.</p>
+        <p class="sign hud">Диктис, рыбак Последней гавани</p>
+      </div>
+    </section>
     <div class="sh steps-h"><span class="no hud">ход работы</span><h2>Шаги</h2></div>
     <ol class="steps" id="steps"></ol>
   </div>
