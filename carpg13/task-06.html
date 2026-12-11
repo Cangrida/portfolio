@@ -65,6 +65,7 @@ main{position:relative;background:linear-gradient(180deg,var(--night),#171e29);p
 .story{position:relative;margin-bottom:54px;padding:24px 26px;background:rgba(14,19,27,.6);border-left:3px solid var(--gold);max-width:72ch}
 .story::before{content:"";position:absolute;right:0;top:0;width:26px;height:26px;border:2px solid var(--glow);border-left:0;border-bottom:0;opacity:.7}
 .story-txt p{margin:0 0 12px}
+.story-txt .sign{font-size:11px;color:var(--bone-dim);margin-top:14px}
 .story-txt p:last-child{margin-bottom:0}
 .story-txt .big{font-family:var(--display);font-size:clamp(18px,2.4vw,22px);line-height:1.45;color:#f4ecdc}
 .err{color:var(--alert);font-size:.85em;letter-spacing:.08em}
@@ -97,6 +98,16 @@ footer a{color:var(--glow)}
 
 <main>
   <div class="in">
+    <section class="story" aria-labelledby="story-h">
+      <div class="sh"><span class="no hud">досье</span><h2 id="story-h">Описание</h2></div>
+      <div class="story-txt">
+        <p class="big">Спи.<br>Мать чинит город, а я ношу тебя.</p>
+        <p>Ты спросишь, что такое солнце. Мне рассказывал отец, а ему его отец. Большая лампа, говорил он. Висела сама по себе и никому не принадлежала.</p>
+        <p>Наши предки просили о спасении, и над городом сомкнулась вода. С тех пор мы благодарим того, на чьей спине живём.</p>
+        <p>Иногда он ворочается. Тогда я кладу руку на стекло и говорю тебе то, что говорили мне: не бойся, это он нас укачивает.</p>
+        <p class="sign hud">Колыбельная Талассара</p>
+      </div>
+    </section>
     <div class="sh steps-h"><span class="no hud">ход работы</span><h2>Шаги</h2></div>
     <ol class="steps" id="steps"></ol>
   </div>
