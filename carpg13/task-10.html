@@ -57,6 +57,7 @@ main{position:relative;background:linear-gradient(180deg,var(--night),#171e29);p
 .txt p{margin:0 0 8px}
 .shot{display:block;padding:0;border:0;background:rgba(14,19,27,.7);cursor:zoom-in;max-width:100%;position:relative;
   clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.shot+.shot{margin-top:16px}
 .shot img{display:block;max-width:100%;height:auto;max-height:78vh}
 .shot:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .lockbox{border:1px dashed var(--line);padding:22px;max-width:520px;color:var(--bone-dim);font-size:13px;display:flex;align-items:center;gap:18px}
@@ -115,7 +116,7 @@ const STEPS=[
  {title:"Поиск",date:"14.12.2026",img:"images/10-poisk.jpg",text:[]},
  {title:"Скетч",date:"14.12.2026",img:"images/10-sketch-1.jpg",text:[]},
  {title:"Итоговый скетч",date:"14.12.2026",img:"images/10-sketch.jpg",text:[]},
- {title:"Поиск цвета",date:"14.12.2026",img:"images/10-cvet-poisk.jpg",text:[]},
+ {title:"Поиск цвета",date:"14.12.2026",img:"images/10-cvet-poisk.jpg",more:["images/10-cvet-poisk-2.jpg"],text:[]},
  {title:"Финал",date:"",img:null,text:[]}
 ];
 const ol=document.getElementById("steps");let done=0;
@@ -125,9 +126,9 @@ STEPS.forEach((s,i)=>{
   li.innerHTML=`<span class="node" aria-hidden="true"></span>
    <div class="sh"><span class="no hud">шаг ${n}</span><h2>${s.title}</h2>${s.date?`<span class="date hud">${s.date}</span>`:""}</div>
    ${s.text.length?`<div class="txt">${s.text.map(t=>`<p>${t}</p>`).join("")}</div>`:""}
-   ${s.img?`<button type="button" class="shot" aria-label="Открыть крупно: ${s.title}"><img src="${s.img}" alt="${s.title}" loading="lazy"></button>`
+   ${s.img?[s.img,...(s.more||[])].map((u,k)=>`<button type="button" class="shot" aria-label="Открыть крупно: ${s.title}${k?` ${k+1}`:""}"><img src="${u}" alt="${s.title}${k?` ${k+1}`:""}" loading="lazy"></button>`).join("")
      :`<div class="lockbox"><span class="q" aria-hidden="true">?</span><span><span class="deny hud">απαγορεύεται</span>Шаг ещё в работе</span></div>`}`;
-  if(s.img)li.querySelector(".shot").addEventListener("click",()=>show(s));
+  li.querySelectorAll(".shot").forEach((b,k)=>b.addEventListener("click",()=>show({title:s.title,img:k?s.more[k-1]:s.img})));
   ol.appendChild(li);
 });
 document.getElementById("st").textContent=done===STEPS.length?"готово":`в работе · ${done} из ${STEPS.length}`;
