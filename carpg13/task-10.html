@@ -99,6 +99,16 @@ footer a{color:var(--glow)}
 
 <main>
   <div class="in">
+    <section class="story" aria-labelledby="story-h">
+      <div class="sh"><span class="no hud">досье</span><h2 id="story-h">Описание</h2></div>
+      <div class="story-txt">
+        <p class="big">Приказ: держать город.<br>Города нет. Приказ есть.</p>
+        <p>Нас было много, и у каждого было имя. Имена сдали вместе с лицами, когда выдавали доспех. Так честнее: золоту всё равно, кто внутри.</p>
+        <p>Мидас обещал, что мы будем стоять вечно. Он не соврал.</p>
+        <p>Город давно лёг. Ворота открыты, охранять некого. Но отбоя не было, а без отбоя солдат не уходит.</p>
+        <p>Если ты пришёл с моря, остановись у черты. Я не помню, за что воюю. Помню только, куда смотреть.</p>
+      </div>
+    </section>
     <div class="sh steps-h"><span class="no hud">ход работы</span><h2>Шаги</h2></div>
     <ol class="steps" id="steps"></ol>
   </div>
@@ -118,7 +128,7 @@ const STEPS=[
  {title:"Итоговый скетч",date:"14.12.2026",img:"images/10-sketch.jpg",text:[]},
  {title:"Поиск цвета",date:"14.12.2026",img:"images/10-cvet-poisk.jpg",more:["images/10-cvet-poisk-2.jpg"],text:[]},
  {title:"Рендер, в процессе",date:"15.12.2026",img:"images/10-render.jpg",more:["images/10-render-2.jpg"],text:[]},
- {title:"Финал",date:"",img:null,text:[]}
+ {title:"Финал",date:"15.12.2026",img:"images/10-final.jpg",text:[]}
 ];
 const ol=document.getElementById("steps");let done=0;
 STEPS.forEach((s,i)=>{
