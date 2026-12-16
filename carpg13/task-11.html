@@ -99,6 +99,16 @@ footer a{color:var(--glow)}
 
 <main>
   <div class="in">
+    <section class="story" aria-labelledby="story-h">
+      <div class="sh"><span class="no hud">досье</span><h2 id="story-h">Описание</h2></div>
+      <div class="story-txt">
+        <p class="big">Мне доверили одно: к царю не подходит никто.<br>С этим я справляюсь до сих пор.</p>
+        <p>Когда-то у меня было имя, и его кричали на площади после каждой победы. Мидас сказал, что такое имя не должно умереть, и дал мне вечность в обмен на клятву.</p>
+        <p>Клятву я помню слово в слово. Имя забыл. Лицо жены тоже. Осталась только вещь, которую я обещал привезти сыну из последнего похода. Поход кончился, а дороги домой больше нет.</p>
+        <p>Мои люди стоят на стенах, потому что стою я. Если я сойду с места, они не поймут, зачем им стоять.</p>
+        <p>Ты идёшь к Мидасу, Персей. Значит, ты идёшь ко мне. Я не держу на тебя зла. Я просто не умею иначе.</p>
+      </div>
+    </section>
     <div class="sh steps-h"><span class="no hud">ход работы</span><h2>Шаги</h2></div>
     <ol class="steps" id="steps"></ol>
   </div>
@@ -119,7 +129,7 @@ const STEPS=[
  {title:"Рендер, в процессе",date:"15.12.2026",img:"images/11-render.jpg",text:[]},
  {title:"Рендер, часть 2",date:"16.12.2026",img:"images/11-render-2.jpg",text:[]},
  {title:"Рендер, часть 3",date:"16.12.2026",img:"images/11-render-3.jpg",text:[]},
- {title:"Финал",date:"",img:null,text:[]}
+ {title:"Финал",date:"16.12.2026",img:"images/11-final.jpg",text:[]}
 ];
 const ol=document.getElementById("steps");let done=0;
 STEPS.forEach((s,i)=>{
