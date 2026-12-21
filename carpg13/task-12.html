@@ -99,6 +99,15 @@ footer a{color:var(--glow)}
 
 <main>
   <div class="in">
+    <section class="story" aria-labelledby="story-h">
+      <div class="sh"><span class="no hud">досье</span><h2 id="story-h">Описание</h2></div>
+      <div class="story-txt">
+        <p class="big">Ты убивал нас по одному, Персей.<br>Золото собрало нас обратно и не стало разбираться, где чья рука.<br>Теперь мы выйдем к тебе все сразу.</p>
+        <p>При жизни мы спорили обо всём: кому спать у стены, кому стоять в первом ряду, чья очередь идти за водой. Больше не спорим. Мнение у нас теперь одно.</p>
+        <p>Имён не спрашивай. Мы пробовали устроить перекличку. На каждое имя отзываются все.</p>
+        <p>Генерал пал, приказ остался. Он был короткий: к царю не подходит никто.</p>
+      </div>
+    </section>
     <div class="sh steps-h"><span class="no hud">ход работы</span><h2>Шаги</h2></div>
     <ol class="steps" id="steps"></ol>
   </div>
@@ -119,7 +128,7 @@ const STEPS=[
  {title:"Поиск цвета",date:"19.12.2026",img:"images/12-cvet-poisk.jpg",text:[]},
  {title:"Рендер, часть 1",date:"19.12.2026",img:"images/12-render.jpg",text:[]},
  {title:"Рендер, часть 2",date:"20.12.2026",img:"images/12-render-2.jpg",text:[]},
- {title:"Финал",date:"",img:null,text:[]}
+ {title:"Финал",date:"21.12.2026",img:"images/12-final.jpg",text:[]}
 ];
 const ol=document.getElementById("steps");let done=0;
 STEPS.forEach((s,i)=>{
