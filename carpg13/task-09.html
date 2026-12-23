@@ -99,6 +99,16 @@ footer a{color:var(--glow)}
 
 <main>
   <div class="in">
+    <section class="story" aria-labelledby="story-h">
+      <div class="sh"><span class="no hud">досье</span><h2 id="story-h">Описание</h2></div>
+      <div class="story-txt">
+        <p class="big">Раньше в Аурелисе росли оливы.<br>Теперь растёт золото.<br>Его никто не сажал.</p>
+        <p>Я сорок лет был садовником у царя. Однажды утром ветка зазвенела на ветру, и мы смеялись. Мидас велел устроить праздник.</p>
+        <p>Лодки приходят до сих пор. Кто-то сказал им, что здесь можно разбогатеть. Можно. Уехать потом нельзя.</p>
+        <p>Если идёшь к царю, Персей, не останавливайся. Всё, что стоит здесь на месте, становится частью города.</p>
+        <p class="sign hud">Садовник царя Мидаса</p>
+      </div>
+    </section>
     <div class="sh steps-h"><span class="no hud">ход работы</span><h2>Шаги</h2></div>
     <ol class="steps" id="steps"></ol>
   </div>
@@ -116,8 +126,7 @@ const STEPS=[
  {title:"Поиск",date:"21.12.2026",img:"images/9-poisk.jpg",text:[]},
  {title:"Итоговый скетч",date:"21.12.2026",img:"images/9-sketch.jpg",text:[]},
  {title:"Рендер, часть 1",date:"22.12.2026",img:"images/9-render.jpg",text:[]},
- {title:"Рендер, часть 2",date:"23.12.2026",img:"images/9-render-2.jpg",text:[]},
- {title:"Финал",date:"",img:null,text:[]}
+ {title:"Финал",date:"23.12.2026",img:"images/9-final.jpg",text:[]}
 ];
 const ol=document.getElementById("steps");let done=0;
 STEPS.forEach((s,i)=>{
