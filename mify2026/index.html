@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мифы Рождества · дневник</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* Вечер в комнате со свечами: каждый этап это свеча, готовый этап зажигает её */
+:root{
+  --dusk:#171b2e; --deep:#10131f; --pane:#1f2540; --line:#3a4264;
+  --wax:#f1e6d0; --dim:#a9adc4; --flame:#ffb545; --berry:#d8574f;
+  --display:"Old Standard TT",Georgia,serif; --body:"Golos Text","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dusk);color:var(--wax);font:400 16px/1.55 var(--body);overflow-x:hidden}
+[hidden]{display:none!important}
+.in{max-width:1040px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+header{background:radial-gradient(70% 90% at 50% 100%,#3b3046 0,transparent 70%),var(--deep);padding-top:env(safe-area-inset-top,0px)}
+h1{font:700 clamp(40px,8vw,84px)/1 var(--display);margin:0;padding-top:48px;text-wrap:balance}
+.lead{font:400 clamp(18px,2.4vw,23px)/1.4 var(--display);color:var(--dim);margin:14px 0 0;max-width:34em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 28px;margin:20px 0 0;padding:0;color:var(--dim);font-size:15px}
+.meta b{color:var(--wax);font-weight:600}
+.shelf{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:46px 0 0;padding:0;list-style:none;border-bottom:8px solid #54402f}
+.shelf a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;color:var(--dim);text-decoration:none;font-size:13.5px;text-align:center}
+.shelf a:focus-visible,.shot:focus-visible,button:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+.shelf .nm{margin-bottom:10px;line-height:1.2}
+.shelf .on .nm,.shelf a:hover .nm{color:var(--wax)}
+.candle{width:26px;background:linear-gradient(90deg,#8d8aa0,#b9b5c4 45%,#77748c);border-radius:4px 4px 0 0;position:relative}
+.candle::before{content:"";position:absolute;left:50%;top:-9px;width:2px;height:9px;background:#0a0c14;margin-left:-1px}
+.on .candle{background:linear-gradient(90deg,#d9bf92,#fff0d2 45%,#cda871)}
+.on .candle::after{content:"";position:absolute;left:50%;top:-31px;width:14px;height:26px;margin-left:-7px;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;
+  background:radial-gradient(circle at 50% 75%,#fff6d8 0 25%,var(--flame) 60%,#f07a2c);box-shadow:0 0 26px 10px rgba(255,181,69,.38);transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){.on .candle::after{animation:fl 2.8s ease-in-out infinite}}
+@keyframes fl{0%,100%{transform:none}30%{transform:scale(.94,1.06) rotate(-2deg)}65%{transform:scale(1.04,.95) rotate(2deg)}}
+.now{background:var(--wax);color:#231d1a}
+.now .in{padding-block:26px 28px;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px 32px}
+.now h2{font:700 30px/1.1 var(--display);margin:0}
+.now .cnt{margin:6px 0 0;color:#6a5c50}
+.now ol{margin:0;padding:0;list-style:none}
+.now li{display:flex;gap:16px;padding:7px 0;border-bottom:1px solid #d6c7ab}
+.now li:last-child{border:0}
+.now time{flex:none;width:6.2em;color:#a03a33;font-weight:600}
+main{padding-block:20px 60px}
+.stage{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px 32px;padding-block:34px;border-bottom:1px solid var(--line);scroll-margin-top:10px}
+.stage:last-child{border:0}
+.stage h2{font:700 30px/1.1 var(--display);margin:0}
+.stage .st{margin:6px 0 0;color:var(--dim);font-size:15px}
+.stage.full .st{color:var(--flame)}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;padding:7px 0;align-items:baseline}
+.todo i{width:18px;height:18px;border:1.5px solid var(--dim);border-radius:50%;align-self:center}
+.todo .ok i{border-color:var(--flame);background:var(--flame) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.7 2.7L12 5.4' fill='none' stroke='%23171b2e' stroke-width='2.2'/%3E%3C/svg%3E")}
+.todo time{color:var(--dim);font-size:14px;white-space:nowrap}
+.todo .ok{color:var(--dim)}
+.pics{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.shot{padding:0;border:0;background:var(--pane);cursor:zoom-in;max-width:100%;color:var(--dim);font:inherit;font-size:14px;text-align:left}
+.shot img{display:block;max-width:100%;max-height:68vh;height:auto}
+.shot span{display:block;padding:8px 10px}
+footer{background:var(--deep);color:var(--dim);font-size:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
+footer .in{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px}
+footer a{color:var(--wax)}
+.lb{position:fixed;inset:0;z-index:9;background:rgba(10,12,20,.97);display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 16px}
+.lb div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lb button{background:none;border:1px solid var(--wax);color:var(--wax);font:500 15px var(--body);padding:8px 16px;cursor:pointer}
+.lb img{max-width:100%;max-height:100%;min-height:0;place-self:center}
+@media (max-width:720px){
+  .now .in,.stage{grid-template-columns:minmax(0,1fr)}
+  .shelf .nm{display:none}.candle{width:20px}
+  h1{padding-top:34px}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Мифы Рождества</h1>
+  <p class="lead">Дневник одной иллюстрации: Дух Рождества для конкурса FUNGI Studio.</p>
+  <p class="meta"><span>Автор <b>Cangrida</b></span><span>Старт <b>14.12.2026</b></span><span>Сдача <b>14.01.2027, 23:59 МСК</b></span><span id="left"></span></p>
+  <ol class="shelf" id="shelf" aria-label="Этапы"></ol>
+</div></header>
+<section class="now" id="now"><div class="in"><div><h2>Что дальше</h2><p class="cnt" id="cnt"></p></div><ol id="next"></ol></div></section>
+<main class="in" id="stages"></main>
+<footer><div class="in"><span>Свеча загорается, когда этап закончен.</span><a href="https://fungi.by/mythofchristmas">Страница конкурса</a></div></footer>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbt"><div><strong id="lbt"></strong><button type="button" id="lbx">Закрыть</button></div><img id="lbi" alt=""></div>
+<script>
+/* Обновление: сделано -> третьим элементом задачи поставить 1.
+   Картинка: файл в images/, строка в pics этапа: ["images/01-poisk.jpg","Подпись"].
+   Страница открыта всем: замысел и детали духа сюда не писать без слова Гали. */
+const STAGES=[
+ {t:"Старт",tasks:[["Регистрация, направление «Иллюстрация»","2026-12-14",1],["Изучить тему и правила","2026-12-15",1],["Рассказать об участии в соцсети","2026-12-15",1]],pics:[]},
+ {t:"Идея",tasks:[["Выбрать духа и идею","2026-12-15",1],["Утвердить кадр","2026-12-22",0],["Завести рабочий файл и папку этапов","2026-12-22",0]],pics:[]},
+ {t:"Референсы",tasks:[["Собрать доску, до 12 картинок","2026-12-23",0],["Снять свои фото позы","2026-12-23",0]],pics:[]},
+ {t:"Дизайн духа",tasks:[["Силуэты, 5 или 6 маленьких","2026-12-24",0],["Костюм и предметы","2026-12-24",0],["Лицо, 4 варианта","2026-12-26",0],["Кисти рук, 2 или 3 наброска","2026-12-26",0]],pics:[]},
+ {t:"Композиция",tasks:[["Шесть маленьких композиций","2026-12-27",0],["Три лучшие в трёх тонах, выбрать одну","2026-12-28",0],["Перспектива","2026-12-29",0]],pics:[]},
+ {t:"Рисунок",tasks:[["Фигура","2026-12-30",0],["Окружение и вещи, сохранить этап 1","2027-01-02",0]],pics:[]},
+ {t:"Свет и цвет",tasks:[["Весь кадр в тоне","2027-01-03",0],["Три цветовых варианта, выбрать один","2027-01-04",0],["Цвет на большом холсте, сохранить этап 2","2027-01-04",0]],pics:[]},
+ {t:"Рендер",tasks:[["Лицо и глаза","2027-01-05",0],["Волосы и свечение","2027-01-06",0],["Кисти и костюм","2027-01-07",0],["Предметы","2027-01-08",0],["Фон","2027-01-09",0]],pics:[]},
+ {t:"Финал",tasks:[["Общая сборка","2027-01-10",0],["Свежий взгляд, не больше трёх правок","2027-01-11",0],["Подготовить финал и этапы, сверить с правилами","2027-01-11",0],["Загрузить работу","2027-01-12",0]],pics:[]}
+];
+const $=i=>document.getElementById(i),dm=d=>d.slice(8)+"."+d.slice(5,7);
+const word=(n,a,b,c)=>{const x=n%100,y=n%10;return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c};
+const all=STAGES.flatMap(s=>s.tasks),ready=all.filter(t=>t[2]).length;
+STAGES.forEach((s,i)=>{
+  const k=s.tasks.filter(t=>t[2]).length,full=k===s.tasks.length;
+  $("shelf").insertAdjacentHTML("beforeend",`<li><a href="#s${i}" class="${full?"on":""}" aria-label="${s.t}: ${k} из ${s.tasks.length}"><span class="nm">${s.t}</span><span class="candle" style="height:${[96,74,88,62,104,80,70,98,120][i]}px;margin-top:36px"></span></a></li>`);
+  $("stages").insertAdjacentHTML("beforeend",`<section class="stage${full?" full":""}" id="s${i}"><div><h2>${s.t}</h2><p class="st">${full?"Готово":k+" из "+s.tasks.length}</p></div><div>
+   <ul class="todo">${s.tasks.map(t=>`<li class="${t[2]?"ok":""}"><i role="img" aria-label="${t[2]?"сделано":"не сделано"}"></i><span>${t[0]}</span><time datetime="${t[1]}">${dm(t[1])}</time></li>`).join("")}</ul>
+   ${s.pics.length?`<div class="pics">${s.pics.map(p=>`<button type="button" class="shot" data-src="${p[0]}" data-cap="${p[1]}"><img src="${p[0]}" alt="${p[1]}" loading="lazy"><span>${p[1]}</span></button>`).join("")}</div>`:""}</div></section>`);
+});
+$("cnt").textContent=`Сделано ${ready} из ${all.length}`;
+const nx=all.filter(t=>!t[2]).slice(0,4);
+$("next").innerHTML=nx.length?nx.map(t=>`<li><time datetime="${t[1]}">до ${dm(t[1])}</time><span>${t[0]}</span></li>`).join(""):"<li>Работа сдана</li>";
+const ms=Date.parse("2027-01-14T23:59:00+03:00")-Date.now(),d=Math.floor(ms/864e5);
+if(ms>0)$("left").innerHTML=d?`Осталось <b>${d} ${word(d,"день","дня","дней")}</b>`:"<b>Последний день</b>";
+let last;const hide=()=>{$("lb").hidden=true;if(last)last.focus()};
+document.addEventListener("click",e=>{const b=e.target.closest(".shot");if(b){last=b;$("lbi").src=b.dataset.src;$("lbi").alt=$("lbt").textContent=b.dataset.cap;$("lb").hidden=false;$("lbx").focus()}else if(e.target===$("lb"))hide()});
+$("lbx").addEventListener("click",hide);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lb").hidden)hide()});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6cae0a70d4474688a8702682e8e27fd3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
