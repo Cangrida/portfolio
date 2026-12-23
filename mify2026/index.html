@@ -4,120 +4,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Мифы Рождества · дневник</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=Golos+Text:wght@400;500;600&display=swap">
+<meta name="claude:search" content="Дневник работы над конкурсной иллюстрацией в виде старой гравированной улицы в тумане. Каждый дом это этап, каждое окно задача: готовая задача зажигает окно. Трекер хода работы, план по датам.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
-/* Вечер в комнате со свечами: каждый этап это свеча, готовый этап зажигает её */
-:root{
-  --dusk:#171b2e; --deep:#10131f; --pane:#1f2540; --line:#3a4264;
-  --wax:#f1e6d0; --dim:#a9adc4; --flame:#ffb545; --berry:#d8574f;
-  --display:"Old Standard TT",Georgia,serif; --body:"Golos Text","Segoe UI",system-ui,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--dusk);color:var(--wax);font:400 16px/1.55 var(--body);overflow-x:hidden}
+/* Гравюра времён Диккенса: улица штрихом по туману. Цвет есть только там, где работа сделана */
+:root{--ink:#14201b;--fog:#b9b873;--fog2:#d3cf95;--deep:#1d302a;--gas:#ffa72b;--wine:#8a2331;--snow:#eef0dc;
+ --d:"Yeseva One",Georgia,serif;--b:"Alegreya Sans","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-.in{max-width:1040px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
-header{background:radial-gradient(70% 90% at 50% 100%,#3b3046 0,transparent 70%),var(--deep);padding-top:env(safe-area-inset-top,0px)}
-h1{font:700 clamp(40px,8vw,84px)/1 var(--display);margin:0;padding-top:48px;text-wrap:balance}
-.lead{font:400 clamp(18px,2.4vw,23px)/1.4 var(--display);color:var(--dim);margin:14px 0 0;max-width:34em}
-.meta{display:flex;flex-wrap:wrap;gap:4px 28px;margin:20px 0 0;padding:0;color:var(--dim);font-size:15px}
-.meta b{color:var(--wax);font-weight:600}
-.shelf{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:46px 0 0;padding:0;list-style:none;border-bottom:8px solid #54402f}
-.shelf a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;color:var(--dim);text-decoration:none;font-size:13.5px;text-align:center}
-.shelf a:focus-visible,.shot:focus-visible,button:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
-.shelf .nm{margin-bottom:10px;line-height:1.2}
-.shelf .on .nm,.shelf a:hover .nm{color:var(--wax)}
-.candle{width:26px;background:linear-gradient(90deg,#8d8aa0,#b9b5c4 45%,#77748c);border-radius:4px 4px 0 0;position:relative}
-.candle::before{content:"";position:absolute;left:50%;top:-9px;width:2px;height:9px;background:#0a0c14;margin-left:-1px}
-.on .candle{background:linear-gradient(90deg,#d9bf92,#fff0d2 45%,#cda871)}
-.on .candle::after{content:"";position:absolute;left:50%;top:-31px;width:14px;height:26px;margin-left:-7px;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;
-  background:radial-gradient(circle at 50% 75%,#fff6d8 0 25%,var(--flame) 60%,#f07a2c);box-shadow:0 0 26px 10px rgba(255,181,69,.38);transform-origin:50% 100%}
-@media (prefers-reduced-motion:no-preference){.on .candle::after{animation:fl 2.8s ease-in-out infinite}}
-@keyframes fl{0%,100%{transform:none}30%{transform:scale(.94,1.06) rotate(-2deg)}65%{transform:scale(1.04,.95) rotate(2deg)}}
-.now{background:var(--wax);color:#231d1a}
-.now .in{padding-block:26px 28px;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px 32px}
-.now h2{font:700 30px/1.1 var(--display);margin:0}
-.now .cnt{margin:6px 0 0;color:#6a5c50}
-.now ol{margin:0;padding:0;list-style:none}
-.now li{display:flex;gap:16px;padding:7px 0;border-bottom:1px solid #d6c7ab}
-.now li:last-child{border:0}
-.now time{flex:none;width:6.2em;color:#a03a33;font-weight:600}
-main{padding-block:20px 60px}
-.stage{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px 32px;padding-block:34px;border-bottom:1px solid var(--line);scroll-margin-top:10px}
-.stage:last-child{border:0}
-.stage h2{font:700 30px/1.1 var(--display);margin:0}
-.stage .st{margin:6px 0 0;color:var(--dim);font-size:15px}
-.stage.full .st{color:var(--flame)}
-.todo{list-style:none;margin:0;padding:0}
-.todo li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;padding:7px 0;align-items:baseline}
-.todo i{width:18px;height:18px;border:1.5px solid var(--dim);border-radius:50%;align-self:center}
-.todo .ok i{border-color:var(--flame);background:var(--flame) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.7 2.7L12 5.4' fill='none' stroke='%23171b2e' stroke-width='2.2'/%3E%3C/svg%3E")}
-.todo time{color:var(--dim);font-size:14px;white-space:nowrap}
-.todo .ok{color:var(--dim)}
-.pics{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
-.shot{padding:0;border:0;background:var(--pane);cursor:zoom-in;max-width:100%;color:var(--dim);font:inherit;font-size:14px;text-align:left}
-.shot img{display:block;max-width:100%;max-height:68vh;height:auto}
-.shot span{display:block;padding:8px 10px}
-footer{background:var(--deep);color:var(--dim);font-size:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
-footer .in{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px}
-footer a{color:var(--wax)}
-.lb{position:fixed;inset:0;z-index:9;background:rgba(10,12,20,.97);display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 16px}
-.lb div{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.lb button{background:none;border:1px solid var(--wax);color:var(--wax);font:500 15px var(--body);padding:8px 16px;cursor:pointer}
-.lb img{max-width:100%;max-height:100%;min-height:0;place-self:center}
-@media (max-width:720px){
-  .now .in,.stage{grid-template-columns:minmax(0,1fr)}
-  .shelf .nm{display:none}.candle{width:20px}
-  h1{padding-top:34px}
+body{margin:0;background:var(--deep);color:var(--ink);font:400 18px/1.45 var(--b);overflow-x:clip}
+.pad{padding-inline:max(4vw,18px,env(safe-area-inset-left,0px)) max(4vw,18px,env(safe-area-inset-right,0px))}
+header{position:relative;background:linear-gradient(#14231e,#2f4538 34%,#78864f 68%,#b3b06a 84%);overflow:hidden}
+.ttl{position:relative;z-index:2;padding-top:clamp(20px,3vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 40px;pointer-events:none}
+h1{font:400 clamp(38px,6vw,88px)/.98 var(--d);margin:0;color:var(--snow)}
+.ttl p{color:var(--snow);margin:6px 0 0;max-width:25em;font-size:clamp(17px,1.5vw,20px);line-height:1.35}
+.street{position:relative;margin-top:clamp(-150px,-7vw,0px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.street::-webkit-scrollbar{display:none}
+.street svg{display:block;width:100%;height:auto;min-width:1250px}
+.house{cursor:pointer}
+.house:focus{outline:none}
+.house .sel{opacity:0}
+.house:hover .sel,.house:focus-visible .sel,.house.on .sel{opacity:1}
+.board text{font:400 21px var(--d);fill:var(--snow);text-anchor:middle}
+.w{cursor:pointer}
+#lamp{transition:transform 1.4s cubic-bezier(.5,0,.3,1)}
+.flk{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+ .flk{animation:f 2.6s ease-in-out infinite}
+ .fogb{animation:g 46s ease-in-out infinite alternate}.fogb+.fogb{animation-duration:70s;animation-direction:alternate-reverse}
+ .fl{animation:s linear infinite}
 }
+@media (prefers-reduced-motion:reduce){#lamp{transition:none}}
+@keyframes f{0%,100%{transform:none}40%{transform:scale(.93,1.07)}70%{transform:scale(1.05,.94)}}
+@keyframes g{from{transform:translateX(-70px)}to{transform:translateX(90px)}}
+@keyframes s{from{transform:translate(0,-60px)}to{transform:translate(-50px,860px)}}
+.room{background:var(--snow);padding-block:clamp(26px,3.4vw,52px)}
+.room .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 6vw}
+.room h2{font:400 clamp(36px,5vw,68px)/1 var(--d);margin:0}
+.room .c{margin:10px 0 0;font-size:20px}
+.cover{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 6vw;align-items:center;margin-bottom:clamp(34px,4.5vw,68px)}
+.cover .shot{max-width:460px}
+.cover h2{margin:8px 0 20px;text-wrap:balance}
+.cover p{max-width:32em;margin:0 0 14px;font-size:clamp(19px,1.8vw,24px);line-height:1.4}
+.nav{display:flex;gap:10px;margin-top:20px}
+button{font:500 17px var(--b);color:inherit;background:none;border:2px solid var(--ink);padding:10px 18px;min-height:44px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--snow)}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+ul{list-style:none;margin:0;padding:0}
+.job li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:16px;align-items:center;padding:9px 0;font-size:clamp(20px,1.9vw,25px);line-height:1.2}
+.job time{font-size:17px}
+.pane{width:34px;height:44px;border:3px solid var(--ink);background:linear-gradient(90deg,transparent 45%,var(--ink) 45% 55%,transparent 55%),linear-gradient(transparent 46%,var(--ink) 46% 53%,transparent 53%),#6f7d6c;border-radius:15px 15px 0 0}
+.y .pane{background-color:var(--gas)}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:30px}
+.pics:empty{display:none}
+.shot{border:0;padding:0;text-align:left;cursor:zoom-in}
+.shot:hover{background:none;color:inherit}
+.shot img{display:block;width:100%;height:auto;border:3px solid var(--ink)}
+.shot span{display:block;padding-top:6px}
+.all{color:var(--snow);padding-block:clamp(28px,4vw,60px)}
+.all h2{font:400 clamp(28px,3vw,42px)/1.1 var(--d);margin:0 0 22px}
+.cols{columns:3 260px;column-gap:4vw}
+.cols section{break-inside:avoid;margin-bottom:24px}
+.cols h3{font:400 23px/1.2 var(--d);margin:0 0 4px}
+.cols h3 button{all:unset;cursor:pointer;padding-block:4px}
+.cols h3 button:hover{color:var(--gas)}
+.cols h3 button:focus-visible{outline:3px solid var(--gas)}
+.cols li{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px;padding:2px 0;color:#c6d0bf}
+.cols li.y{color:var(--gas)}
+footer{color:#c6d0bf;font-size:16px;padding-block:0 26px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+footer a{color:var(--snow)}
+.lb{position:fixed;inset:0;z-index:9;background:rgba(12,20,17,.97);color:var(--snow);display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:14px 16px 16px}
+.lb div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lb button{border-color:var(--snow)}
+.lb img{max-width:100%;max-height:100%;place-self:center}
+@media (max-width:760px){.street{margin-top:0}.room .g,.cover{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<header><div class="in">
-  <h1>Мифы Рождества</h1>
-  <p class="lead">Дневник одной иллюстрации: Дух Рождества для конкурса FUNGI Studio.</p>
-  <p class="meta"><span>Автор <b>Cangrida</b></span><span>Старт <b>14.12.2026</b></span><span>Сдача <b>14.01.2027, 23:59 МСК</b></span><span id="left"></span></p>
-  <ol class="shelf" id="shelf" aria-label="Этапы"></ol>
-</div></header>
-<section class="now" id="now"><div class="in"><div><h2>Что дальше</h2><p class="cnt" id="cnt"></p></div><ol id="next"></ol></div></section>
-<main class="in" id="stages"></main>
-<footer><div class="in"><span>Свеча загорается, когда этап закончен.</span><a href="https://fungi.by/mythofchristmas">Страница конкурса</a></div></footer>
+<header>
+  <div class="ttl pad"><h1>Мифы<br>Рождества</h1><p>Рисую Духа Прошлого Рождества для конкурса FUNGI и веду дневник. Дом это этап, окно это задача. Сделано, значит, в окне горит свет.</p></div>
+  <div class="street" id="street"></div>
+</header>
+<div class="room pad" id="room" aria-live="polite"></div>
+<div class="all pad"><h2 id="sum"></h2><div class="cols" id="cols"></div></div>
+<footer class="pad"><span>Cangrida, 2026</span><a href="https://fungi.by/mythofchristmas">Страница конкурса</a></footer>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbt"><div><strong id="lbt"></strong><button type="button" id="lbx">Закрыть</button></div><img id="lbi" alt=""></div>
 <script>
-/* Обновление: сделано -> третьим элементом задачи поставить 1.
+/* Обновление: сделано -> третьим элементом задачи поставить 1 (окно загорится).
    Картинка: файл в images/, строка в pics этапа: ["images/01-poisk.jpg","Подпись"].
-   Страница открыта всем: замысел и детали духа сюда не писать без слова Гали. */
+   f: окна по этажам сверху вниз, w: ширина дома, r: крыша. */
 const STAGES=[
- {t:"Старт",tasks:[["Регистрация, направление «Иллюстрация»","2026-12-14",1],["Изучить тему и правила","2026-12-15",1],["Рассказать об участии в соцсети","2026-12-15",1]],pics:[]},
- {t:"Идея",tasks:[["Выбрать духа и идею","2026-12-15",1],["Утвердить кадр","2026-12-22",0],["Завести рабочий файл и папку этапов","2026-12-22",0]],pics:[]},
- {t:"Референсы",tasks:[["Собрать доску, до 12 картинок","2026-12-23",0],["Снять свои фото позы","2026-12-23",0]],pics:[]},
- {t:"Дизайн духа",tasks:[["Силуэты, 5 или 6 маленьких","2026-12-24",0],["Костюм и предметы","2026-12-24",0],["Лицо, 4 варианта","2026-12-26",0],["Кисти рук, 2 или 3 наброска","2026-12-26",0]],pics:[]},
- {t:"Композиция",tasks:[["Шесть маленьких композиций","2026-12-27",0],["Три лучшие в трёх тонах, выбрать одну","2026-12-28",0],["Перспектива","2026-12-29",0]],pics:[]},
- {t:"Рисунок",tasks:[["Фигура","2026-12-30",0],["Окружение и вещи, сохранить этап 1","2027-01-02",0]],pics:[]},
- {t:"Свет и цвет",tasks:[["Весь кадр в тоне","2027-01-03",0],["Три цветовых варианта, выбрать один","2027-01-04",0],["Цвет на большом холсте, сохранить этап 2","2027-01-04",0]],pics:[]},
- {t:"Рендер",tasks:[["Лицо и глаза","2027-01-05",0],["Волосы и свечение","2027-01-06",0],["Кисти и костюм","2027-01-07",0],["Предметы","2027-01-08",0],["Фон","2027-01-09",0]],pics:[]},
- {t:"Финал",tasks:[["Общая сборка","2027-01-10",0],["Свежий взгляд, не больше трёх правок","2027-01-11",0],["Подготовить финал и этапы, сверить с правилами","2027-01-11",0],["Загрузить работу","2027-01-12",0]],pics:[]}
+ {t:"Старт",w:245,r:"gable",f:[2,2],tasks:[["Регистрация, направление «Иллюстрация»","2026-12-14",1],["Изучить тему и правила","2026-12-15",1],["Рассказать об участии в соцсети","2026-12-15",1],["Выбрать духа и придумать историю","2026-12-23",1]],pics:[],
+  cover:{img:"images/01-afisha.jpg",cap:"Афиша конкурса, FUNGI studio",top:"Участвую в конкурсе «Мифы Рождества»",head:"Дух Прошлого Рождества",text:["У каждого Рождества есть свой дух.", "Одни рождаются из детского смеха, другие - из загаданных желаний, третьи - из света зажжённых свечей.", "А она родилась из одного невыполненного обещания.", "«Я скоро за тобой вернусь».", "С тех пор успели вырасти дети, состариться взрослые и умереть последние из тех, кто знал её имя.", "Она давно уже могла бы уйти.", "Но как же её найдут, если она уйдёт?"]}},
+ {t:"Композиция",w:295,r:"step",f:[1,2],tasks:[["Шесть маленьких композиций","2026-12-27",0],["Три лучшие в трёх тонах, выбрать одну","2026-12-28",0],["Перспектива","2026-12-29",0]],pics:[["images/05-eskiz-1.jpg","Эскиз 1, 23 декабря"],["images/05-eskiz-2.jpg","Эскиз 2, 23 декабря"],["images/05-eskiz-3.jpg","Эскиз 3, 23 декабря"]]},
+ {t:"Рисунок",w:240,r:"steep",f:[1,2],tasks:[["Рабочий файл и папка этапов","2026-12-30",0],["Фигура","2026-12-30",0],["Окружение и вещи, сохранить этап 1","2027-01-02",0]],pics:[]},
+ {t:"Свет и цвет",w:295,r:"round",f:[1,2],tasks:[["Весь кадр в тоне","2027-01-03",0],["Три цветовых варианта, выбрать один","2027-01-04",0],["Цвет на большом холсте, сохранить этап 2","2027-01-04",0]],pics:[]},
+ {t:"Рендер",w:300,r:"gable",f:[1,2,2],tasks:[["Лицо и глаза","2027-01-05",0],["Волосы и свечение","2027-01-06",0],["Кисти и костюм","2027-01-07",0],["Предметы","2027-01-08",0],["Фон","2027-01-09",0]],pics:[]},
+ {t:"Финал",w:265,r:"tower",f:[2,2],tasks:[["Общая сборка","2027-01-10",0],["Свежий взгляд, не больше трёх правок","2027-01-11",0],["Подготовить финал и этапы, сверить с правилами","2027-01-11",0],["Загрузить работу","2027-01-12",0]],pics:[]}
 ];
+{
 const $=i=>document.getElementById(i),dm=d=>d.slice(8)+"."+d.slice(5,7);
 const word=(n,a,b,c)=>{const x=n%100,y=n%10;return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c};
+let seed=1843;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,J=a=>(R()-.5)*2*a;
 const all=STAGES.flatMap(s=>s.tasks),ready=all.filter(t=>t[2]).length;
+const left=Date.parse("2027-01-14T23:59:00+03:00")-Date.now(),days=Math.max(0,Math.floor(left/864e5));
+const G=770,INK="#14201b";
+/* линия от руки: дрожит и меняет толщину */
+const ln=(x1,y1,x2,y2,w=1.6)=>{const mx=(x1+x2)/2+J(2.4),my=(y1+y2)/2+J(2.4),a=Math.atan2(y2-y1,x2-x1)+Math.PI/2,c=Math.cos(a)*w,s=Math.sin(a)*w;
+ return `M${(x1+J(1)).toFixed(1)} ${(y1+J(1)).toFixed(1)}Q${(mx+c).toFixed(1)} ${(my+s).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}Q${(mx-c*.3).toFixed(1)} ${(my-s*.3).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}Z`};
+const edge=(p,w=2.4)=>p.map((a,i)=>{const b=p[(i+1)%p.length];return ln(a[0],a[1],b[0],b[1],w)}).join("");
+const poly=(p,f,o="")=>`<polygon points="${p.map(a=>a.map(n=>n.toFixed(1)).join()).join(" ")}" fill="${f}" ${o}/>`;
+const path=(d,f=INK,o="")=>`<path d="${d}" fill="${f}" ${o}/>`;
+const snow=(p,h=9)=>{let d="";for(let i=0;i<p.length-1;i++){const[a,b]=[p[i],p[i+1]],n=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/26));
+  const at=k=>[a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n];d+=`M${at(0)}`;for(let k=1;k<=n;k++){const q=at(k),m=at(k-.5);d+=`Q${m[0].toFixed(1)} ${(m[1]-h+J(2)).toFixed(1)} ${q[0].toFixed(1)} ${(q[1]-3).toFixed(1)}`}
+  for(let k=n;k>0;k--){const q=at(k-1),m=at(k-.5);d+=`Q${m[0].toFixed(1)} ${(m[1]+h*.9+J(4)).toFixed(1)} ${q[0].toFixed(1)} ${(q[1]+2).toFixed(1)}`}d+="Z"}return path(d,"#eef0dc",`stroke="${INK}" stroke-width="1.2"`)};
+const win=(x,y,w,h,t,k)=>{const on=t[2],top=k%3===0?`Q${x+w/2} ${y-w*.55} ${x+w} ${y}`:k%3===1?`Q${x+w/2} ${y-9} ${x+w} ${y}`:`L${x+w} ${y}`;
+  const d=`M${x} ${y+h}L${x+J(1.5)} ${y}${top}L${x+w+J(1.5)} ${y+h}Z`;let s=on?`<ellipse cx="${x+w/2}" cy="${y+h/2}" rx="${w*1.35}" ry="${h*1.1}" fill="url(#gl)"/>`:"";
+  s+=`<path d="${d}" fill="${on?"url(#lit)":"#3d4f47"}" stroke="${INK}" stroke-width="5"/>`;
+  if(on){const c=x+w/2,b=y+h-3;s+=[`<path d="M${x+3} ${y+2}Q${x+15} ${y+h*.5} ${x+3} ${y+h*.78}ZM${x+w-3} ${y+2}Q${x+w-15} ${y+h*.5} ${x+w-3} ${y+h*.78}Z" fill="#8a2331"/><rect x="${c-4}" y="${b-24}" width="8" height="24" fill="#fff3cf"/><path class="flk" d="M${c} ${b-43}Q${c+7} ${b-30} ${c} ${b-26}Q${c-7} ${b-30} ${c} ${b-43}Z" fill="#fff"/>`,
+    `<path d="M${c-15} ${b}L${c-9} ${b-15}L${c-12} ${b-15}L${c-6} ${b-29}L${c-8} ${b-29}L${c} ${b-46}L${c+8} ${b-29}L${c+6} ${b-29}L${c+12} ${b-15}L${c+9} ${b-15}L${c+15} ${b}Z" fill="#2c5a3c"/><circle cx="${c-4}" cy="${b-12}" r="2.4" fill="#fff3cf"/><circle cx="${c+3}" cy="${b-25}" r="2.4" fill="#8a2331"/>`,
+    `<path d="M${c-12} ${b}Q${c-15} ${b-19} ${c-5} ${b-24}L${c-7} ${b-36}L${c-1} ${b-31}L${c+5} ${b-36}L${c+5} ${b-24}Q${c+14} ${b-14} ${c+10} ${b}Q${c+22} ${b-4} ${c+17} ${b-17}Q${c+27} ${b-1} ${c+9} ${b}Z" fill="${INK}"/>`][k%3]}
+  else{let q="";for(let i=0;i<4;i++)q+=ln(x+4,y+h*(.3+i*.17),x+w*(.45+R()*.45),y+h*(.12+i*.17),.8);s+=path(q,INK,'opacity=".55"')}
+  s+=path(ln(x+w/2,y-3,x+w/2,y+h,2)+ln(x,y+h*.42,x+w,y+h*.42,1.8));
+  s+=`<path d="M${x-7} ${y+h+7}L${x-5} ${y+h}Q${x+w/2} ${y+h-7} ${x+w+6} ${y+h}L${x+w+7} ${y+h+7}Z" fill="#eef0dc" stroke="${INK}" stroke-width="1.5"/>`;
+  return `<g class="w"><title>${t[0]}, ${dm(t[1])}${on?", сделано":""}</title>${s}</g>`};
+const chim=(x,y,h,smoke)=>{const p=[[x,y+h],[x+2,y],[x+27,y],[x+28,y+h]];return poly(p,"#46382f")+path(edge(p)+ln(x-4,y,x+32,y,4)+[1,2,3].map(i=>ln(x+15,y+i*h/4,x+27,y+i*h/4,.8)).join(""))+snow([[x-3,y-2],[x+31,y-2]],7)+(smoke?`<path d="M${x+14} ${y-12}q-20-26 4-46t-2-52q30 24 14 52t-10 46Z" fill="#eef0dc" opacity=".55"/>`:"")};
+const WALL=["#7c4a3a","#8b8a5c","#6d7163","#74463f","#9a8d5f","#5f6b62","#8a5a44","#6b5147","#7e8266"];
+let x=34,svg="";const X=[];
 STAGES.forEach((s,i)=>{
-  const k=s.tasks.filter(t=>t[2]).length,full=k===s.tasks.length;
-  $("shelf").insertAdjacentHTML("beforeend",`<li><a href="#s${i}" class="${full?"on":""}" aria-label="${s.t}: ${k} из ${s.tasks.length}"><span class="nm">${s.t}</span><span class="candle" style="height:${[96,74,88,62,104,80,70,98,120][i]}px;margin-top:36px"></span></a></li>`);
-  $("stages").insertAdjacentHTML("beforeend",`<section class="stage${full?" full":""}" id="s${i}"><div><h2>${s.t}</h2><p class="st">${full?"Готово":k+" из "+s.tasks.length}</p></div><div>
-   <ul class="todo">${s.tasks.map(t=>`<li class="${t[2]?"ok":""}"><i role="img" aria-label="${t[2]?"сделано":"не сделано"}"></i><span>${t[0]}</span><time datetime="${t[1]}">${dm(t[1])}</time></li>`).join("")}</ul>
-   ${s.pics.length?`<div class="pics">${s.pics.map(p=>`<button type="button" class="shot" data-src="${p[0]}" data-cap="${p[1]}"><img src="${p[0]}" alt="${p[1]}" loading="lazy"><span>${p[1]}</span></button>`).join("")}</div>`:""}</div></section>`);
+  const w=s.w,fl=s.f.length,P=104,hh=fl*P+150,y=G-hh,le=J(5),full=s.tasks.every(t=>t[2]),c=x+w/2;X.push(c);
+  const body=[[x,G],[x+le-5,y],[x+w+le+5,y],[x+w,G]];let g=`<path class="sel" d="M${x-6} ${G+10}Q${c} ${G+34} ${x+w+6} ${G+10}Q${c} ${G+22} ${x-6} ${G+10}Z" fill="#8a2331"/>`;
+  /* крыша */
+  const L=x+le-20,Q=x+w+le+20,rc="#33443d";let roof=[],cap=[];const m=c+le;
+  if(s.r==="gable"){roof=[[L,y+6],[m,y-88],[Q,y+6]];cap=roof}
+  if(s.r==="steep"){roof=[[L,y+6],[m-8,y-150],[m+8,y-150],[Q,y+6]];cap=roof}
+  if(s.r==="hip"){roof=[[L,y+6],[L+44,y-74],[Q-44,y-74],[Q,y+6]];cap=roof}
+  if(s.r==="round"){for(let a=0;a<=10;a++)roof.push([m-(w/2+16)*Math.cos(a*Math.PI/10),y+6-104*Math.sin(a*Math.PI/10)]);cap=roof}
+  if(s.r==="step"){const n=4,sw=(w+12)/(2*n+1);roof.push([L+14,y+6]);for(let a=0;a<n;a++){roof.push([L+14+a*sw,y-26*(a+1)],[L+14+(a+1)*sw,y-26*(a+1)])}for(let a=n;a>0;a--){roof.push([Q-14-a*sw,y-26*a],[Q-14-(a-1)*sw,y-26*a])}roof.push([Q-14,y+6])}
+  if(s.r==="tower"){roof=[[L+34,y+6],[L+38,y-170],[m,y-318],[Q-38,y-170],[Q-34,y+6]];cap=[[L+38,y-170],[m,y-318],[Q-38,y-170]]}
+  if(!["step","tower"].includes(s.r))g+=chim(i%2?Q-74:L+48,y-(s.r==="steep"?112:96),90,full);
+  g+=poly(body,WALL[i]);
+  g+=poly(roof,s.r==="step"||s.r==="tower"?WALL[i]:rc);
+  /* штриховка: тень справа, кирпич, черепица */
+  let h="";for(let yy=y+10;yy<G-6;yy+=6+R()*3)h+=ln(x+w*(.8+R()*.06),yy+9,x+w-1,yy,1.1);
+  for(let k=0;k<20;k++){const bx=x+8+R()*(w*.7),by=y+16+R()*(hh-40),q=10+R()*9;h+=ln(bx,by,bx+q,by,.9)+ln(bx+q,by,bx+q,by+7,.7)}
+  for(let yy=y+8;yy<y+34;yy+=5)h+=ln(x+4,yy,x+w-4,yy+J(1),1.3-(yy-y)/40);
+  if(!["step","tower"].includes(s.r)){const top=Math.min(...roof.map(p=>p[1]));for(let yy=top+16;yy<y+4;yy+=13){const k=(yy-top)/(y+6-top);let a=(w/2+18)*(s.r==="round"?Math.sqrt(1-(1-k)*(1-k)):s.r==="hip"?.62+.38*k:k)-5;for(let xx=m-a;xx<m+a-10;xx+=15+R()*6)h+=`M${xx.toFixed(1)} ${yy.toFixed(1)}q6 ${(6+J(2)).toFixed(1)} 13 0l-1.5-1.5q-5 5-10 0Z`}}
+  {const kd=s.tasks.filter(t=>t[2]).length/s.tasks.length;const o=kd===1?0:kd?.2:.4;if(o)g+=poly(body,"#101d1a",`opacity="${o}"`)+poly(roof,"#101d1a",`opacity="${o}"`)}
+  g+=path(h,INK,'opacity=".8"')+path(edge(body,3)+edge(roof,3));
+  if(i%3===1)g+=path(ln(x,y+P+2,x+w,y+P+2,5)+(fl>1?ln(x+4,y+P,x+42,y+8,5)+ln(x+w-4,y+P,x+w-42,y+8,5):""),"#2b2019");
+  g+=snow(s.r==="step"?[]:cap.length>5?cap.filter((_,k)=>k>1&&k<9):cap,s.r==="hip"?11:9);
+  if(s.r==="step")for(let a=1;a<roof.length-1;a+=2)g+=snow([roof[a],roof[a+1]],7);
+  if(s.r==="tower"){ /* часы: чем ближе сдача, тем ближе полночь */
+    const cy=y-92,a=-Math.min(31,days)*360/62/12*2,pt=(r,d)=>[m+r*Math.sin(d*Math.PI/180),cy-r*Math.cos(d*Math.PI/180)];
+    g+=`<circle cx="${m}" cy="${cy}" r="58" fill="#eef0dc" stroke="${INK}" stroke-width="6"/>`;
+    let t="";for(let k=0;k<12;k++){const p=pt(k%3?47:42,k*30),q=pt(53,k*30);t+=ln(...p,...q,k%3?1.6:3)}
+    const mn=pt(44,-days*11.6),hr=pt(27,-days*.97);
+    g+=path(t+ln(m,cy,...mn,3.4)+ln(m,cy,...hr,5))+`<circle cx="${m}" cy="${cy}" r="5" fill="#8a2331"/>`+path(ln(m,y-318,m,y-352,3)+ln(m-13,y-338,m+13,y-338,2.4));
+    let q="";for(let yy=y-226;yy>y-300;yy-=11)q+=ln(m-(yy-y+318)*.42,yy,m+(yy-y+318)*.42,yy,1.2);g+=path(q);
+  }
+  /* окна: снизу вверх, слева направо */
+  let k=0;for(let f=fl-1;f>=0;f--){const n=s.f[f],ww=n===1?58:52,yy=y+26+f*P;for(let j=0;j<n;j++){const cx=n===1?c+le*.5:c+(j?1:-1)*w*.23;g+=win(cx-ww/2,yy,ww,64,s.tasks[k],k+i);k++}}
+  /* вывеска и дверь */
+  const by=G-122,bw=Math.max(118,s.t.length*13.6+20),dx=i%2?c-w*.2:c+w*.2;
+  const dr=`M${dx-22} ${G}L${dx-22} ${G-64}Q${dx} ${G-86} ${dx+22} ${G-64}L${dx+22} ${G}Z`;
+  g+=`<path d="${dr}" fill="${full?"#8a2331":"#26352f"}" stroke="${INK}" stroke-width="5"/>`+path(ln(dx,G-74,dx,G,1.4)+ln(dx-16,G-40,dx+16,G-40,1.2))+`<circle cx="${dx+13}" cy="${G-30}" r="3" fill="#d9c27a"/>`;
+  const lx=2*c-dx;if(full)g+=`<g><circle cx="${lx}" cy="${G-48}" r="19" fill="none" stroke="#2c5a3c" stroke-width="9" stroke-dasharray="7 2"/><path d="M${lx-9} ${G-28}l9 7 9-7-3 14-6-5-6 5Z" fill="#8a2331"/></g>`;
+  const bp=[[c-bw/2,by],[c+bw/2,by-3],[c+bw/2-2,by+33],[c-bw/2+2,by+35]];
+  g+=`<g class="board">${poly(bp,"#1d302a")}${path(edge(bp,2))}<text x="${c}" y="${by+24}">${s.t}</text></g>`;
+  g+=snow([[c-bw/2-2,by-1],[c+bw/2+2,by-3]],6);
+  const kdone=s.tasks.filter(t=>t[2]).length;
+  svg+=`<g class="house" data-i="${i}" tabindex="0" role="button" aria-label="${s.t}: сделано ${kdone} из ${s.tasks.length}">${g}</g>`;
+  x+=w+26+(i===2?20:0);
 });
-$("cnt").textContent=`Сделано ${ready} из ${all.length}`;
-const nx=all.filter(t=>!t[2]).slice(0,4);
-$("next").innerHTML=nx.length?nx.map(t=>`<li><time datetime="${t[1]}">до ${dm(t[1])}</time><span>${t[0]}</span></li>`).join(""):"<li>Работа сдана</li>";
-const ms=Date.parse("2027-01-14T23:59:00+03:00")-Date.now(),d=Math.floor(ms/864e5);
-if(ms>0)$("left").innerHTML=d?`Осталось <b>${d} ${word(d,"день","дня","дней")}</b>`:"<b>Последний день</b>";
+const W=x+30;
+/* дальний город в тумане */
+let far="";[["#5f7150",0,210],["#465a48",40,150]].forEach(([c,o,hh])=>{let d=`M0 ${G}`;for(let q=-20-o;q<W+60;){const w=50+R()*80,t=G-hh-190-R()*150,k=R();d+=`L${q.toFixed()} ${t.toFixed()}`+(k<.4?`L${(q+w/2).toFixed()} ${(t-46-R()*60).toFixed()}`:k<.55?`l${(w*.4).toFixed()} -6 l4 -${(110+R()*70).toFixed()} l7 0 l4 110`:"")+`L${(q+w).toFixed()} ${t.toFixed()}`;q+=w}far+=path(d+`L${W} ${G}Z`,c,'opacity=".62"')});
+/* снег, мостовая, свет из окон */
+let ground=`<path d="M0 ${G-4}Q${W*.2} ${G-13} ${W*.45} ${G-3}T${W} ${G-6}V900H0Z" fill="#eef0dc"/>`,st="";
+for(let k=0;k<120;k++){const gx=R()*W,gy=G+16+Math.pow(R(),1.4)*76,l=12+R()*44;st+=ln(gx,gy,gx+l,gy+J(2),1.1)}
+STAGES.forEach((s,i)=>{const k=s.tasks.filter(t=>t[2]).length/s.tasks.length;if(k)ground+=`<ellipse cx="${X[i]}" cy="${G+20}" rx="${70+50*k}" ry="19" fill="#ffa72b" opacity="${.25+.4*k}"/>`});
+ground+=path(st,INK,'opacity=".6"');
+/* фонари и фонарщик: стоит у дома, который открыт */
+const post=px=>path(ln(px,G+34,px,G-150,4.5)+ln(px-13,G+34,px+13,G+34,5)+ln(px-15,G-128,px+15,G-128,2.4))+`<ellipse cx="${px}" cy="${G-170}" rx="56" ry="52" fill="url(#gl)"/><path d="M${px-11} ${G-150}L${px-16} ${G-184}H${px+16}L${px+11} ${G-150}Z" fill="url(#lit)" stroke="${INK}" stroke-width="3.5"/>`+path(`M${px-20} ${G-183}L${px} ${G-203}L${px+20} ${G-183}Z`)+snow([[px-19,G-186],[px,G-205],[px+19,G-186]],5);
+const man=`<g id="lamp"><ellipse cx="4" cy="${G+62}" rx="40" ry="6" fill="${INK}" opacity=".35"/>
+ <path d="M-12 ${G+30}H-3L-4 ${G+62}H-19Q-19 ${G+55} -12 ${G+54}ZM4 ${G+30}H13L14 ${G+54}Q21 ${G+55} 21 ${G+62}H5Z" fill="${INK}"/>
+ <path d="M-20 ${G+34}Q-19 ${G-16} -6 ${G-23}L9 ${G-23}Q19 ${G-14} 21 ${G+34}Q0 ${G+41} -20 ${G+34}Z" fill="#8a2331" stroke="${INK}" stroke-width="3"/>
+ <path d="M8 ${G-15}L30 ${G-35}L35 ${G-29}L13 ${G+1}Z" fill="#8a2331" stroke="${INK}" stroke-width="2.5"/>
+ <circle cx="2" cy="${G-34}" r="11" fill="#d9a784" stroke="${INK}" stroke-width="2.5"/><path d="M-14 ${G-40}Q2 ${G-46} 18 ${G-40}L11 ${G-44}L10 ${G-69}Q1 ${G-73} -8 ${G-69}L-8 ${G-43}Z" fill="${INK}"/>
+ <path d="M-12 ${G-25}Q2 ${G-15} 14 ${G-25}L13 ${G-16}Q0 ${G-9} -13 ${G-17}ZM-10 ${G-18}L-22 ${G+7}L-13 ${G+9}L-3 ${G-13}Z" fill="#ffa72b" stroke="${INK}" stroke-width="2"/>
+ ${path(ln(26,G+22,42,G-112,2.6))}<ellipse cx="43" cy="${G-122}" rx="34" ry="34" fill="url(#gl)"/><path class="flk" d="M43 ${G-140}Q53 ${G-120} 43 ${G-111}Q33 ${G-120} 43 ${G-140}Z" fill="#fff3cf" stroke="#ffa72b" stroke-width="3"/></g>`;
+let flakes="";for(let k=0;k<46;k++){const t=9+R()*13;flakes+=`<circle class="fl" cx="${(R()*(W+60)).toFixed()}" cy="${(R()*840).toFixed()}" r="${(1.6+R()*3).toFixed(1)}" fill="#f6f7e8" style="animation-duration:${t.toFixed(1)}s;animation-delay:-${(R()*t).toFixed(1)}s"/>`}
+$("street").innerHTML=`<svg viewBox="0 0 ${W} 860" role="group" aria-label="Улица этапов"><defs>
+ <radialGradient id="lit" cx=".5" cy=".62" r=".75"><stop offset="0" stop-color="#fff0a6"/><stop offset=".6" stop-color="#ffb22e"/><stop offset="1" stop-color="#e87a1c"/></radialGradient>
+ <radialGradient id="gl"><stop offset="0" stop-color="#ffb22e" stop-opacity=".7"/><stop offset="1" stop-color="#ffb22e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="fg" x2="0" y2="1"><stop stop-color="#d3cf95" stop-opacity="0"/><stop offset=".6" stop-color="#c4bf7c" stop-opacity=".6"/><stop offset="1" stop-color="#d3cf95" stop-opacity="0"/></linearGradient></defs>
+ ${far}<rect class="fogb" x="-120" y="330" width="${W+240}" height="330" fill="url(#fg)"/><rect class="fogb" x="-120" y="470" width="${W+240}" height="300" fill="url(#fg)"/>
+ ${ground}${svg}${post(X[2]+STAGES[2].w/2+22)}${man}${flakes}</svg>`;
+let sel=0; /* открывается обложкой */
+const pick=(i,scroll)=>{sel=(i+STAGES.length)%STAGES.length;const s=STAGES[sel],k=s.tasks.filter(t=>t[2]).length;
+ document.querySelectorAll(".house").forEach((h,j)=>h.classList.toggle("on",j===sel));
+ $("lamp").style.transform=`translateX(${X[sel]+(sel%2?-6:6)}px)`;
+ const v=s.cover;$("room").innerHTML=`${v?`<div class="cover"><button type="button" class="shot" data-src="${v.img}" data-cap="${v.cap}"><img src="${v.img}" width="600" height="750" alt="${v.cap}"><span>${v.cap}</span></button><div><p class="c">${v.top}</p><h2>${v.head}</h2>${v.text.map(t=>`<p>${t}</p>`).join("")}</div></div>`:""}<div class="g"><div><h2>${s.t}</h2><p class="c">${k===s.tasks.length?"Этап готов, во всех окнах свет":`Горит ${k} ${word(k,"окно","окна","окон")} из ${s.tasks.length}`}</p><div class="nav"><button type="button" data-go="${sel-1}">Назад</button><button type="button" data-go="${sel+1}">Дальше</button></div></div>
+ <ul class="job">${s.tasks.map(t=>`<li class="${t[2]?"y":""}"><span class="pane" role="img" aria-label="${t[2]?"сделано":"не сделано"}"></span><span>${t[0]}</span><time datetime="${t[1]}">${t[2]?dm(t[1]):"до "+dm(t[1])}</time></li>`).join("")}</ul></div>
+ <div class="pics">${s.pics.map(p=>`<button type="button" class="shot" data-src="${p[0]}" data-cap="${p[1]}"><img src="${p[0]}" alt="${p[1]}" loading="lazy"><span>${p[1]}</span></button>`).join("")}</div>`;
+ const e=$("street"),z=e.scrollWidth/W;if(e.scrollWidth>e.clientWidth)e.scrollTo({left:X[sel]*z-e.clientWidth/2,behavior:scroll&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"auto"})};
+$("sum").textContent=`Сделано ${ready} из ${all.length}. `+(left>0?days?`До сдачи ${days} ${word(days,"день","дня","дней")}`:"Сдача сегодня":"Сдача прошла");
+$("cols").innerHTML=STAGES.map((s,i)=>`<section><h3><button type="button" data-go="${i}" data-up="1">${s.t}</button></h3><ul>${s.tasks.map(t=>`<li class="${t[2]?"y":""}"><time datetime="${t[1]}">${dm(t[1])}</time><span>${t[0]}</span></li>`).join("")}</ul></section>`).join("");
 let last;const hide=()=>{$("lb").hidden=true;if(last)last.focus()};
-document.addEventListener("click",e=>{const b=e.target.closest(".shot");if(b){last=b;$("lbi").src=b.dataset.src;$("lbi").alt=$("lbt").textContent=b.dataset.cap;$("lb").hidden=false;$("lbx").focus()}else if(e.target===$("lb"))hide()});
+document.addEventListener("click",e=>{const h=e.target.closest(".house"),g=e.target.closest("[data-go]"),b=e.target.closest(".shot");
+ if(h)pick(+h.dataset.i,1);else if(g){const up=g.dataset.up;pick(+g.dataset.go,1);if(up)$("room").scrollIntoView({block:"end"})}
+ else if(b){last=b;$("lbi").src=b.dataset.src;$("lbi").alt=$("lbt").textContent=b.dataset.cap;$("lb").hidden=false;$("lbx").focus()}else if(e.target===$("lb"))hide()});
 $("lbx").addEventListener("click",hide);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lb").hidden)hide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lb").hidden)hide();const h=e.target.closest&&e.target.closest(".house");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+h.dataset.i,1)}});
+pick(sel,0);
+}
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6cae0a70d4474688a8702682e8e27fd3"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
